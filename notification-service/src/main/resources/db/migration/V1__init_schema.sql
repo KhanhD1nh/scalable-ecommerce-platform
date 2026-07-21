@@ -1,0 +1,2 @@
+-- Initial schema placeholder for notification-service.
+-- Notification audit tables are added with the notification implementation phase.

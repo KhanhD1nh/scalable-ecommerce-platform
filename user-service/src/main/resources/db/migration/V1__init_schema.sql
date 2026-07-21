@@ -1,0 +1,2 @@
+-- Initial schema placeholder for user-service.
+-- Tables are added with the auth/user implementation phase.

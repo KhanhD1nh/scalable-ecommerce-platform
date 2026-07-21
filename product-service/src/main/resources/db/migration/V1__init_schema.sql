@@ -1,0 +1,2 @@
+-- Initial schema placeholder for product-service.
+-- Product and category tables are added with the product implementation phase.

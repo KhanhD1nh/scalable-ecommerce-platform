@@ -1,0 +1,2 @@
+-- Initial schema placeholder for payment-service.
+-- Payment and outbox tables are added with the payment implementation phase.

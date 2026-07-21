@@ -1,0 +1,2 @@
+-- Initial schema placeholder for order-service.
+-- Order, order item and outbox tables are added with the order implementation phase.

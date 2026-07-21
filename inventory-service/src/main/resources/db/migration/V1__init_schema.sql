@@ -1,0 +1,2 @@
+-- Initial schema placeholder for inventory-service.
+-- Stock and reservation tables are added with the inventory implementation phase.
