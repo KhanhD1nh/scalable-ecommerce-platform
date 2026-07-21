@@ -1,2 +1,21 @@
--- Initial schema placeholder for payment-service.
--- Payment and outbox tables are added with the payment implementation phase.
+CREATE TABLE IF NOT EXISTS payments (
+    id UUID PRIMARY KEY,
+    order_id UUID NOT NULL UNIQUE,
+    status VARCHAR(50) NOT NULL DEFAULT 'PENDING',
+    amount NUMERIC(19, 2) NOT NULL,
+    currency VARCHAR(10) NOT NULL DEFAULT 'USD',
+    provider VARCHAR(50) NOT NULL DEFAULT 'MOCK',
+    provider_transaction_id VARCHAR(255),
+    idempotency_key VARCHAR(255) NOT NULL UNIQUE,
+    failure_reason VARCHAR(255),
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS processed_events (
+    event_id UUID PRIMARY KEY,
+    event_type VARCHAR(100) NOT NULL,
+    processed_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS idx_payments_order ON payments(order_id);
