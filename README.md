@@ -16,7 +16,8 @@
 
 A production-grade, cloud-native e-commerce backend built with **Java 21**, **Spring Boot 3.3**, **Spring Cloud**, and an event-driven architecture powered by **Apache Kafka**.
 
-**Project URL**: [https://github.com/KhanhD1nh/scalable-ecommerce-platform](https://github.com/KhanhD1nh/scalable-ecommerce-platform)
+**Project Repository**: [https://github.com/KhanhD1nh/scalable-ecommerce-platform](https://github.com/KhanhD1nh/scalable-ecommerce-platform)  
+**Roadmap.sh Project Challenge**: [https://roadmap.sh/projects/scalable-ecommerce-platform](https://roadmap.sh/projects/scalable-ecommerce-platform)
 
 [Architecture](#-architecture) • [Services](#-microservices-overview) • [Quick Start](#-quick-start) • [API Reference](#-api-reference) • [Monitoring](#-monitoring--observability) • [Testing](#-testing)
 
