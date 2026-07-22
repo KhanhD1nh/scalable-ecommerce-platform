@@ -2,6 +2,8 @@
 
 <div align="center">
 
+[![Hexagonal Architecture](https://img.shields.io/badge/Architecture-Hexagonal-purple?style=for-the-badge)](https://en.wikipedia.org/wiki/Hexagonal_architecture_(software))
+[![CQRS Pattern](https://img.shields.io/badge/Pattern-CQRS-purple?style=for-the-badge)](https://martinfowler.com/bliki/CQRS.html)
 [![Java](https://img.shields.io/badge/Java-21-orange?style=for-the-badge&logo=openjdk)](https://openjdk.org/projects/jdk/21/)
 [![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.3-green?style=for-the-badge&logo=springboot)](https://spring.io/projects/spring-boot)
 [![Spring Cloud](https://img.shields.io/badge/Spring_Cloud-2023.0-green?style=for-the-badge&logo=spring)](https://spring.io/projects/spring-cloud)
@@ -44,6 +46,8 @@ A production-grade, cloud-native e-commerce backend built with **Java 21**, **Sp
 This project demonstrates a **production-grade, scalable e-commerce platform** built using modern microservices patterns:
 
 - ✅ **9 Independent Microservices** — each owning its own data and business logic
+- ✅ **Hexagonal Architecture (Ports & Adapters)** — strict separation of Pure Java Domain from Infrastructure/JPA (`order-service`, `inventory-service`, `payment-service`)
+- ✅ **CQRS Pattern** — Command Handlers and Query Handlers (with readOnly projections) split for optimized read/write performance
 - ✅ **Event-Driven Architecture** — loose coupling via Apache Kafka messaging
 - ✅ **CQRS & Outbox Pattern** — reliable event publication without distributed transactions
 - ✅ **Saga Choreography** — distributed transaction coordination for order fulfilment
@@ -217,11 +221,17 @@ scalable-ecommerce-platform/
 │       ├── service/ProductService.java
 │       └── domain/{Product,Category}.java
 │
-├── 📦 inventory-service/               # Stock Management (Port: 8083)
+├── 📦 inventory-service/               # Stock Management (Hexagonal + CQRS) (Port: 8083)
 │   └── src/main/java/com/khanhd1nh/inventory/
-│       ├── controller/InventoryController.java
-│       ├── service/InventoryService.java
-│       └── db/migration/V1__init_schema.sql    # Flyway migrations
+│       ├── domain/                     # Pure Java Domain Model & Ports
+│       │   ├── model/{InventoryItem,InventoryReservation,ReservationStatus}.java
+│       │   └── port/out/InventoryPersistencePort.java
+│       ├── application/                # Command & Query Handlers
+│       │   ├── command/InventoryCommandHandler.java
+│       │   └── query/GetStockQueryHandler.java
+│       └── adapter/                    # Adapters (Web Controllers & JPA Persistence)
+│           ├── in/web/{InventoryCommandController,InventoryQueryController}.java
+│           └── out/persistence/InventoryPersistenceAdapter.java
 │
 ├── 🛒 cart-service/                    # Redis Shopping Cart (Port: 8084)
 │   └── src/main/java/com/khanhd1nh/cart/
@@ -229,18 +239,29 @@ scalable-ecommerce-platform/
 │       ├── service/CartService.java
 │       └── config/RedisConfig.java
 │
-├── 📋 order-service/                   # Order Lifecycle + Outbox (Port: 8085)
+├── 📋 order-service/                   # Order Lifecycle (Hexagonal + CQRS + Outbox) (Port: 8085)
 │   └── src/main/java/com/khanhd1nh/order/
-│       ├── controller/OrderController.java
-│       ├── service/OrderService.java
-│       ├── domain/{Order,OrderOutboxEvent}.java
-│       └── kafka/OrderEventPublisher.java
+│       ├── domain/                     # Pure Java Aggregate Root & Ports
+│       │   ├── model/{Order,OrderItem,OrderStatus}.java
+│       │   └── port/{in,out}/          # Use Case Interfaces & Persistence Ports
+│       ├── application/                # Command Handlers & Query Projections (OrderView)
+│       │   ├── command/{CreateOrderCommandHandler,CancelOrderCommandHandler}.java
+│       │   └── query/{GetOrderByIdQueryHandler,GetUserOrdersQueryHandler,OrderView}.java
+│       └── adapter/                    # Web & Persistence Adapters
+│           ├── in/web/{OrderCommandController,OrderQueryController}.java
+│           └── out/persistence/{OrderPersistenceAdapter,OrderMapper,entity/}.java
 │
-├── 💳 payment-service/                 # Payment Processing (Port: 8086)
+├── 💳 payment-service/                 # Payment Processing (Hexagonal + CQRS) (Port: 8086)
 │   └── src/main/java/com/khanhd1nh/payment/
-│       ├── controller/PaymentController.java
-│       ├── service/PaymentService.java
-│       └── kafka/PaymentEventPublisher.java
+│       ├── domain/                     # Pure Domain & Gateway Port (PaymentGatewayPort)
+│       │   ├── model/{Payment,PaymentStatus}.java
+│       │   └── port/out/{PaymentPersistencePort,PaymentGatewayPort}.java
+│       ├── application/                # ProcessPayment & GetPayment Handlers
+│       │   ├── command/ProcessPaymentCommandHandler.java
+│       │   └── query/GetPaymentQueryHandler.java
+│       └── adapter/                    # Controllers & Mock/Stripe Gateway Adapters
+│           ├── in/web/{PaymentCommandController,PaymentQueryController}.java
+│           └── out/{gateway/MockPaymentGatewayAdapter,persistence/}.java
 │
 ├── 🔔 notification-service/            # Event-Driven Notifications (Port: 8087)
 │   └── src/main/java/com/khanhd1nh/notification/
