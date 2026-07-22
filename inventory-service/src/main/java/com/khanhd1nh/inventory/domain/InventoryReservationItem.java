@@ -12,6 +12,7 @@ public class InventoryReservationItem {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "reservation_id", nullable = false)
+    @com.fasterxml.jackson.annotation.JsonIgnore
     private InventoryReservation reservation;
 
     @Column(name = "product_id", nullable = false)

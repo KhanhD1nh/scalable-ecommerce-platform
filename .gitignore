@@ -4,6 +4,7 @@ target/
 *.iml
 .env
 *.log
+logs/
 *.class
 hs_err_pid*
 replay_pid*

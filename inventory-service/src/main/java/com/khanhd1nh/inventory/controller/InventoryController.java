@@ -27,7 +27,7 @@ public class InventoryController {
     }
 
     @GetMapping("/{productId}")
-    public ResponseEntity<InventoryItem> getStock(@PathVariable UUID productId) {
+    public ResponseEntity<InventoryItem> getStock(@PathVariable("productId") UUID productId) {
         return ResponseEntity.ok(inventoryService.getStock(productId));
     }
 
@@ -37,12 +37,13 @@ public class InventoryController {
     }
 
     @PostMapping("/release/{orderId}")
-    public ResponseEntity<InventoryReservation> releaseStock(@PathVariable UUID orderId) {
+    public ResponseEntity<InventoryReservation> releaseStock(@PathVariable("orderId") UUID orderId) {
         return ResponseEntity.ok(inventoryService.releaseStock(orderId));
     }
 
     @PostMapping("/commit/{orderId}")
-    public ResponseEntity<InventoryReservation> commitStock(@PathVariable UUID orderId) {
+    public ResponseEntity<InventoryReservation> commitStock(@PathVariable("orderId") UUID orderId) {
         return ResponseEntity.ok(inventoryService.commitStock(orderId));
     }
 }
+

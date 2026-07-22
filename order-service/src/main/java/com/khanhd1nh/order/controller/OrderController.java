@@ -31,7 +31,7 @@ public class OrderController {
     }
 
     @GetMapping("/{orderId}")
-    public ResponseEntity<Order> getOrderById(@PathVariable UUID orderId) {
+    public ResponseEntity<Order> getOrderById(@PathVariable("orderId") UUID orderId) {
         return ResponseEntity.ok(orderService.getOrderById(orderId));
     }
 
@@ -43,7 +43,7 @@ public class OrderController {
     }
 
     @PostMapping("/{orderId}/cancel")
-    public ResponseEntity<Order> cancelOrder(@PathVariable UUID orderId) {
+    public ResponseEntity<Order> cancelOrder(@PathVariable("orderId") UUID orderId) {
         return ResponseEntity.ok(orderService.updateOrderStatus(orderId, "CANCELLED"));
     }
 }

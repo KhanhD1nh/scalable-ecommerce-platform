@@ -33,7 +33,7 @@ public class CategoryController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Category> getCategoryById(@PathVariable UUID id) {
+    public ResponseEntity<Category> getCategoryById(@PathVariable("id") UUID id) {
         return ResponseEntity.ok(productService.getCategoryById(id));
     }
 }

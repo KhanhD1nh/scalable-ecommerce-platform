@@ -36,7 +36,7 @@ public class NotificationController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<NotificationLog> getNotificationById(@PathVariable UUID id) {
+    public ResponseEntity<NotificationLog> getNotificationById(@PathVariable("id") UUID id) {
         return ResponseEntity.ok(notificationService.getNotificationById(id));
     }
 }

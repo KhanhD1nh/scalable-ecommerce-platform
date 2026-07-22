@@ -42,7 +42,7 @@ public class CartController {
     @DeleteMapping("/items/{productId}")
     public ResponseEntity<Cart> removeFromCart(
             @RequestHeader("X-User-Id") UUID userId,
-            @PathVariable UUID productId) {
+            @PathVariable("productId") UUID productId) {
         return ResponseEntity.ok(cartService.removeFromCart(userId, productId));
     }
 

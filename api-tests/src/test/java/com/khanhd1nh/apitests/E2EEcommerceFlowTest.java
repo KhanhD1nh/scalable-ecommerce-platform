@@ -28,13 +28,13 @@ public class E2EEcommerceFlowTest {
 
     @BeforeAll
     static void setup() {
-        baseUrl = System.getProperty("gateway.url", "http://localhost:8080");
+        baseUrl = System.getProperty("gateway.url", "http://127.0.0.1:8080");
         RestAssured.baseURI = baseUrl;
         userEmail = "customer_" + UUID.randomUUID().toString().substring(0, 8) + "@example.com";
         userPassword = "Password123!";
         idempotencyKey = "idemp-" + UUID.randomUUID();
 
-        try (java.net.Socket socket = new java.net.Socket("localhost", 8080)) {
+        try (java.net.Socket socket = new java.net.Socket("127.0.0.1", 8080)) {
             serverOnline = true;
         } catch (Exception ignored) {
             System.out.println("⚠️ API Gateway on port 8080 is offline. Live HTTP REST Assured tests will be skipped.");

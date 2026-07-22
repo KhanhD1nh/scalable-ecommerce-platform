@@ -134,6 +134,7 @@ Deliverables:
 - Structured JSON logging.
 - Trace/correlation id.
 - Metrics endpoint.
+- Full Observability & Monitoring specification in [09-observability-and-monitoring.md](./09-observability-and-monitoring.md) (Prometheus + Grafana + Zipkin/Tempo + Actuator).
 
 Verification:
 

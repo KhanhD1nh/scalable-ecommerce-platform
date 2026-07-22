@@ -1,46 +1,47 @@
 # Scalable E-Commerce Platform - Project Documentation
 
-Tài liệu này tổng hợp kế hoạch triển khai dự án theo đề bài:
+This documentation summarizes the project execution plan based on:
 
 https://roadmap.sh/projects/scalable-ecommerce-platform
 
-Mục tiêu là xây dựng một nền tảng e-commerce có khả năng mở rộng bằng Java, Spring Boot, microservices, Docker, message broker, caching, observability và CI/CD.
+The goal is to build a scalable e-commerce backend platform using Java 21, Spring Boot 3.x, Microservices, Docker, Message Brokers (Kafka), Caching (Redis), Observability, and CI/CD.
 
-## Cấu trúc tài liệu
+## Documentation Structure
 
-- [01-project-scope.md](./01-project-scope.md): Phạm vi, mục tiêu, non-goals và tiêu chí hoàn thành.
-- [02-architecture.md](./02-architecture.md): Kiến trúc hệ thống, service boundaries và tech stack.
-- [03-api-contracts.md](./03-api-contracts.md): API contract tối thiểu cho từng service.
-- [04-data-model.md](./04-data-model.md): Entity/schema chính và ownership dữ liệu.
-- [05-workflows.md](./05-workflows.md): Luồng nghiệp vụ, Saga, payment, inventory và notification.
-- [06-implementation-roadmap.md](./06-implementation-roadmap.md): Roadmap triển khai theo phase.
-- [07-verification-plan.md](./07-verification-plan.md): Kế hoạch test, checklist nghiệm thu và demo flow.
-- [08-test-strategy.md](./08-test-strategy.md): Chiến lược unit test, integration test, API automation test và CI.
+- [01-project-scope.md](./01-project-scope.md): Project scope, goals, non-goals, and completion criteria.
+- [02-architecture.md](./02-architecture.md): System architecture, service boundaries, and tech stack.
+- [03-api-contracts.md](./03-api-contracts.md): Minimum API contracts for each microservice.
+- [04-data-model.md](./04-data-model.md): Primary entities/schemas and data ownership.
+- [05-workflows.md](./05-workflows.md): Business workflows, Saga patterns, payment, inventory, and notification flows.
+- [06-implementation-roadmap.md](./06-implementation-roadmap.md): Implementation roadmap by phase.
+- [07-verification-plan.md](./07-verification-plan.md): Verification plan, acceptance checklist, and demo workflow.
+- [08-test-strategy.md](./08-test-strategy.md): Unit testing, integration testing, API automation test strategy, and CI.
+- [09-observability-and-monitoring.md](./09-observability-and-monitoring.md): Observability & Monitoring specification (Prometheus, Grafana, Distributed Tracing Zipkin/Tempo, Actuator & Kafka UI).
 
-## Quyết định nền tảng
+## Core Architectural Decisions
 
-- Repository: monorepo, Maven multi-module.
+- Repository: Monorepo, Maven multi-module.
 - Maven Group ID: `com.khanhd1nh`
 - Language: Java 21 LTS.
 - Framework: Spring Boot 3.x, Spring Cloud.
-- Local runtime: Docker Compose.
-- Service style: microservices backend-first.
-- Database strategy: database per service, có thể triển khai local bằng nhiều database/schema trong cùng PostgreSQL instance.
+- Local Runtime: Docker Compose.
+- Architecture Style: Microservices backend-first.
+- Database Strategy: Database per service (implemented via PostgreSQL schemas for local development).
 - Communication:
-  - Synchronous: REST qua API Gateway và service-to-service client.
-  - Asynchronous: Kafka events cho order/payment/inventory/notification.
+  - Synchronous: REST via API Gateway and service-to-service clients.
+  - Asynchronous: Kafka domain events for Order, Payment, Inventory, and Notification workflows.
 
-## MVP bắt buộc
+## Minimum Viable Product (MVP) Requirements
 
-MVP được xem là hoàn thành khi chạy được toàn bộ flow sau bằng `docker compose up --build`:
+The MVP is considered complete when the following end-to-end flow runs successfully via `docker compose up --build`:
 
-1. Đăng ký và đăng nhập user.
-2. Lấy JWT token.
-3. Tạo và tìm kiếm product.
-4. Thêm product vào cart.
-5. Checkout cart để tạo order.
-6. Reserve inventory.
-7. Xử lý payment mock.
-8. Cập nhật order status.
-9. Gửi notification bất đồng bộ.
-10. Có log, health check và metric cơ bản.
+1. Register and authenticate user.
+2. Obtain JWT access token.
+3. Create and search products.
+4. Add items to shopping cart.
+5. Checkout cart to create an order.
+6. Reserve inventory stock.
+7. Process mock payment.
+8. Update order status.
+9. Dispatch asynchronous notification events.
+10. Expose structured logs, health checks, and basic metrics.

@@ -27,12 +27,12 @@ public class PaymentController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Payment> getPaymentById(@PathVariable UUID id) {
+    public ResponseEntity<Payment> getPaymentById(@PathVariable("id") UUID id) {
         return ResponseEntity.ok(paymentService.getPaymentById(id));
     }
 
     @GetMapping("/order/{orderId}")
-    public ResponseEntity<Payment> getPaymentByOrderId(@PathVariable UUID orderId) {
+    public ResponseEntity<Payment> getPaymentByOrderId(@PathVariable("orderId") UUID orderId) {
         return ResponseEntity.ok(paymentService.getPaymentByOrderId(orderId));
     }
 }
